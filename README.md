@@ -475,7 +475,7 @@ The instance's security group allows SSH (22) and the API port (8000).
 Every push to `main` runs two jobs:
 
 1. **test**: install uv, `uv sync --locked` (Python 3.14 from `.python-version`), and run the unit tests with `uv run pytest`. The job fails if `uv.lock` is out of date with `pyproject.toml`.
-2. **deploy**: only if the tests pass, connect to the instance over SSH, `git pull`, rebuild and restart the API container, and wait for `/health` to answer. The databases are not touched.
+2. **deploy**: only if the tests pass, connect to the instance over SSH, `git pull`, rebuild and restart the API container, remove the old image and the build cache so the small instance's disk stays free, and wait for `/health` to answer. The databases are not touched.
 
 It needs three repository secrets: `EC2_HOST`, `EC2_USER` and `EC2_SSH_KEY`.
 
