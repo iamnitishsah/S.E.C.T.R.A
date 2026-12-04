@@ -1,9 +1,9 @@
 """Build the retrieval evaluation set (eval/datasets/retrieval_qa.jsonl).
 
-    python -m sectra.evaluation.qa_set generate          # an LLM writes one question per sampled chunk
-    python -m sectra.evaluation.qa_set review            # keep / reject pending candidates by hand
-    python -m sectra.evaluation.qa_set review --recheck 30   # hand-check 30 verdicts made by an LLM reviewer
-    python -m sectra.evaluation.qa_set build             # kept + handwritten + unanswerable -> retrieval_qa.jsonl
+    uv run python -m sectra.evaluation.qa_set generate          # an LLM writes one question per sampled chunk
+    uv run python -m sectra.evaluation.qa_set review            # keep / reject pending candidates by hand
+    uv run python -m sectra.evaluation.qa_set review --recheck 30   # hand-check 30 verdicts made by an LLM reviewer
+    uv run python -m sectra.evaluation.qa_set build             # kept + handwritten + unanswerable -> retrieval_qa.jsonl
 
 How gold labels work: each generated question comes with an exact quote from its
 source chunk. Gold = every chunk of the same filing that contains that quote

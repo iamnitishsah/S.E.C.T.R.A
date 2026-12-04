@@ -55,7 +55,7 @@ S.E.C.T.R.A gives each kind of question to the tool that is good at it:
 ### Example
 
 ```text
-$ python -m sectra.rag.ask "What export restrictions affect NVIDIA's sales to China?" --ticker NVDA --year 2025
+$ uv run python -m sectra.rag.ask "What export restrictions affect NVIDIA's sales to China?" --ticker NVDA --year 2025
 [backend: groq / openai/gpt-oss-120b | retriever: rerank, min_score 0.042]
 
 In its FY 2025 10-K NVIDIA explains that U.S. export-control rules now require licenses for virtually
@@ -75,7 +75,7 @@ Sources:
   ...
 [openai/gpt-oss-120b | 1768 in / 817 out tokens | 2.6s]
 
-$ python -m sectra.rag.ask "What is Tesla's battery supply strategy?"
+$ uv run python -m sectra.rag.ask "What is Tesla's battery supply strategy?"
 Not found in the indexed filings.
 (reason: best match too weak (score 0.04 < 0.042))
 ```
@@ -130,7 +130,7 @@ Not measured yet: whether generated answers are supported by the passages they c
 No query needed a retry, and all 10 questions the database cannot answer (unreported metrics, stock prices, forecasts, companies that are not indexed) were declined or returned no rows. A wrong ticker guess, a missing year filter and an ignored default year were the three real failures; details are in [docs/06-sql-analyst.md](docs/06-sql-analyst.md).
 
 ```text
-$ python -m sectra.analyst.agent "Which semiconductor company had the highest net income in fiscal 2025?"
+$ uv run python -m sectra.analyst.agent "Which semiconductor company had the highest net income in fiscal 2025?"
 The semiconductor company with the highest net income in fiscal 2025 is NVIDIA, with 72.88 bn.
 
 ticker  fiscal_year  source_accession      net_income_bn
@@ -152,7 +152,7 @@ One command routes a question to the database, the filing text, or both (158 que
 The 15 refusals came from three layers: the router and corpus check (8), the evidence check (4) and the writer (3). Details and failures are in [docs/07-research-graph.md](docs/07-research-graph.md).
 
 ```text
-$ python -m sectra.agents.graph "Which healthcare company grew revenue fastest in fiscal 2025, and what drove that growth?"
+$ uv run python -m sectra.agents.graph "Which healthcare company grew revenue fastest in fiscal 2025, and what drove that growth?"
 Eli Lilly grew revenue fastest, at 44.7 % year-over-year in fiscal 2025 [T]. Revenue rose mainly because
 volume increased sharply, especially for Mounjaro and Zepbound [1][2].
 
@@ -244,6 +244,7 @@ flowchart LR
 
 | `make` target | What it does | Typical time |
 |---|---|---|
+| `install` | `uv sync`: create `.venv` on Python 3.14 and install the locked dependencies | ~30 s |
 | `up` / `down` | Start or stop MySQL and Qdrant | |
 | `download` | Fetch filing indexes, 10-K documents and XBRL (cached), write manifests and `docs/dataset.md` | ~70 s cold, ~1 s cached |
 | `db` | `db-schema` → `db-load` (manifests, 534K facts, metric map) → `db-derive` (views, materialized metrics) → `db-role` (read-only user) | ~45 s |
@@ -283,15 +284,14 @@ flowchart LR
 
 ### Prerequisites
 
-Python 3.11+, Docker, ~1 GB free disk, an SEC-compliant `User-Agent`, and API keys for the embedding/reranking provider and at least one LLM provider. Developed on an 8 GB Apple-Silicon Mac; no model runs locally.
+Python 3.14, [uv](https://docs.astral.sh/uv/), Docker, ~1 GB free disk, an SEC-compliant `User-Agent`, and API keys for the embedding/reranking provider and at least one LLM provider. Developed on an 8 GB Apple-Silicon Mac; no model runs locally.
 
 ### Setup
 
 ```bash
 git clone https://github.com/iamnitishsah/S.E.C.T.R.A.git
 cd S.E.C.T.R.A
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+uv sync                       # creates .venv on Python 3.14 and installs everything from uv.lock
 cp .env.example .env          # fill in the values below
 make up                       # MySQL 8.4 + Qdrant 1.18.2
 make all                      # download -> db -> sections -> chunks -> embed -> index
@@ -299,6 +299,16 @@ make test
 ```
 
 The first `make all` downloads ~313 MB from SEC and embeds 11,540 chunks through the embedding API (about 20 minutes on a free endpoint; it checkpoints and resumes if interrupted). Every later run is incremental.
+
+The environment is managed by uv. `.python-version` pins Python 3.14 (uv downloads it if it is missing), `pyproject.toml` declares the dependencies and `uv.lock` pins every version, so the laptop, CI and the Docker image install the same set. Run commands with `uv run`, or activate `.venv` and drop the prefix.
+
+```bash
+uv sync                       # install or update .venv to match uv.lock
+uv add <package>              # add a dependency (updates pyproject.toml and uv.lock)
+uv add --dev <package>        # add a development-only dependency
+uv lock --upgrade             # upgrade all dependencies within their constraints
+uv run pytest -q              # run a command inside the environment
+```
 
 ### Configuration
 
@@ -333,18 +343,18 @@ Switching a model or provider is a config change. Changing the embedding model o
 
 ```bash
 # Ask the filings
-python -m sectra.rag.ask "What does NVIDIA say drove its data center revenue growth?" --ticker NVDA --year 2026 --item 7
-python -m sectra.rag.ask "..." --backend gemini --show-passages
-python -m sectra.rag.ask "..." --retriever dense          # skip reranking
-python -m sectra.llm.base groq                            # list models available to your key
+uv run python -m sectra.rag.ask "What does NVIDIA say drove its data center revenue growth?" --ticker NVDA --year 2026 --item 7
+uv run python -m sectra.rag.ask "..." --backend gemini --show-passages
+uv run python -m sectra.rag.ask "..." --retriever dense          # skip reranking
+uv run python -m sectra.llm.base groq                            # list models available to your key
 
 # Ask the financial database
-python -m sectra.analyst.agent "Which companies grew revenue by more than 20% in fiscal 2025?" --show-sql
-python -m sectra.analyst.tools                            # the schema text the model sees
+uv run python -m sectra.analyst.agent "Which companies grew revenue by more than 20% in fiscal 2025?" --show-sql
+uv run python -m sectra.analyst.tools                            # the schema text the model sees
 
 # Ask anything: routed to the database, the filings, or both
-python -m sectra.agents.graph "How fast did Nvidia's revenue grow in fiscal 2025, and what drove it?" --show-sql
-python -m sectra.agents.router "..."                       # the routing decision only
+uv run python -m sectra.agents.graph "How fast did Nvidia's revenue grow in fiscal 2025, and what drove it?" --show-sql
+uv run python -m sectra.agents.router "..."                       # the routing decision only
 
 # Measure
 make eval                                                 # retrieval
@@ -442,6 +452,7 @@ flowchart LR
 | MySQL and Qdrant bound to `127.0.0.1` | Neither database is reachable from the network, whatever the firewall allows. Only the API port is published |
 | Data copied from the development machine | The server never downloads from SEC or calls the embedding API. `scripts/deploy_data.sh` restores a dump of the local database over SSH, creates the read-only user, and indexes the cached vectors through an SSH tunnel, then prints row counts from both sides |
 | API image built on the server | No registry to manage; the image matches the instance's architecture |
+| Image installs from `uv.lock` | `python:3.14-slim` plus uv; `uv sync --locked --no-dev` installs exactly the versions tested in CI, and the dependency layer is rebuilt only when the lockfile changes |
 | `.env` copied with `scp` | Secrets never pass through git or GitHub |
 
 First-time setup, from the development machine:
@@ -463,7 +474,7 @@ The instance's security group allows SSH (22) and the API port (8000).
 
 Every push to `main` runs two jobs:
 
-1. **test**: install the project and run the unit tests.
+1. **test**: install uv, `uv sync --locked` (Python 3.14 from `.python-version`), and run the unit tests with `uv run pytest`. The job fails if `uv.lock` is out of date with `pyproject.toml`.
 2. **deploy**: only if the tests pass, connect to the instance over SSH, `git pull`, rebuild and restart the API container, and wait for `/health` to answer. The databases are not touched.
 
 It needs three repository secrets: `EC2_HOST`, `EC2_USER` and `EC2_SSH_KEY`.
@@ -498,7 +509,9 @@ S.E.C.T.R.A/
 ├── scripts/
 │   ├── server_setup.sh          # one-time server setup: Docker, git, make, swap
 │   └── deploy_data.sh           # copy the local database and vectors to the server
-├── pyproject.toml
+├── pyproject.toml               # dependencies and project metadata
+├── uv.lock                      # exact dependency versions (commit it)
+├── .python-version              # 3.14, read by uv
 ├── .env.example
 │
 ├── configs/
@@ -576,7 +589,7 @@ S.E.C.T.R.A/
 
 | Layer | Choice | Status |
 |---|---|---|
-| Language | Python 3.12 | ✅ |
+| Language | Python 3.14 | ✅ |
 | Relational store | MySQL 8.4 (SQLAlchemy + PyMySQL) | ✅ |
 | HTML parsing | lxml | ✅ |
 | Token counting | Hugging Face `transformers` tokenizer (chunk sizing only) | ✅ |
@@ -586,7 +599,7 @@ S.E.C.T.R.A/
 | LLM | Groq `openai/gpt-oss-120b` (default), Gemini, NVIDIA; `openai` SDK as OpenAI-compatible client | ✅ |
 | Evaluation | Custom scripts: Recall@k, MRR, exact sign test, threshold sweep | ✅ |
 | Tests | pytest | ✅ |
-| Packaging | Docker, Docker Compose, `pyproject.toml`, Makefile | ✅ |
+| Packaging | uv (`pyproject.toml`, `uv.lock`), Docker, Docker Compose, Makefile | ✅ |
 | Faithfulness judge | Claim-level LLM judge | Planned |
 | SQL safety | `sqlglot` validator, read-only MySQL user, statement timeout | ✅ |
 | Orchestration | LangGraph (state graph with conditional edges) | ✅ |

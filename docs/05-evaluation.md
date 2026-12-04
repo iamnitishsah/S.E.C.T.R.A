@@ -90,7 +90,7 @@ Recall@5 on the paraphrased set, open setting. Every number is in [`eval/results
 
 ## Refusal threshold
 
-`python -m sectra.evaluation.threshold` reads the saved results and, for each possible threshold on the top-1 score, counts the unanswerable questions stopped and the answerable ones wrongly refused. A refusal counts as a loss only if the gold passage was in the top 5.
+`uv run python -m sectra.evaluation.threshold` reads the saved results and, for each possible threshold on the top-1 score, counts the unanswerable questions stopped and the answerable ones wrongly refused. A refusal counts as a loss only if the gold passage was in the top 5.
 
 Reranker scores, open setting:
 
@@ -126,4 +126,4 @@ make eval         # dense and rerank on both question sets, with paired comparis
 make threshold    # threshold sweep for both retrievers
 ```
 
-Results are written per question to `eval/results/retrieval_<variant>[_paraphrased].json`. Rebuilding the question sets: `python -m sectra.evaluation.qa_set generate | review | build | paraphrase`.
+Results are written per question to `eval/results/retrieval_<variant>[_paraphrased].json`. Rebuilding the question sets: `uv run python -m sectra.evaluation.qa_set generate | review | build | paraphrase`.

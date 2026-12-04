@@ -1,7 +1,7 @@
 """
 Decide where a question goes, and whether the corpus can answer it at all.
 
-    python -m sectra.agents.router "NVIDIA's revenue doubled in fiscal 2025. What did management say drove it?"
+    uv run python -m sectra.agents.router "NVIDIA's revenue doubled in fiscal 2025. What did management say drove it?"
 
 Two steps:
   1. route():        one LLM call -> route (sql | text | both | none), the companies and fiscal years

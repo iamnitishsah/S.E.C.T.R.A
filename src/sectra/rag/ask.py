@@ -1,7 +1,7 @@
 """Ask a question about the filings from the command line.
 
-    python -m sectra.rag.ask "What supply chain risks does AMD describe?" --ticker AMD --year 2025 --item 1A
-    python -m sectra.rag.ask "..." --backend gemini --show-passages
+    uv run python -m sectra.rag.ask "What supply chain risks does AMD describe?" --ticker AMD --year 2025 --item 1A
+    uv run python -m sectra.rag.ask "..." --backend gemini --show-passages
 
 Every run is appended to data/logs/ask.jsonl (question, filters, chunk ids,
 answer, tokens, latency): raw material for the Phase 4 evaluation set.

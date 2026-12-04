@@ -1,9 +1,9 @@
 """Measure the router and the full graph on questions whose right handling is already known.
 
-    python -m sectra.evaluation.routing_eval                 # routing + entity extraction (LLM calls only)
-    python -m sectra.evaluation.routing_eval --retrieval     # also: Recall@5 with the router's filters
-    python -m sectra.evaluation.routing_eval --end-to-end    # also: the unanswerable questions through the graph
-    python -m sectra.evaluation.routing_eval --limit 20
+    uv run python -m sectra.evaluation.routing_eval                 # routing + entity extraction (LLM calls only)
+    uv run python -m sectra.evaluation.routing_eval --retrieval     # also: Recall@5 with the router's filters
+    uv run python -m sectra.evaluation.routing_eval --end-to-end    # also: the unanswerable questions through the graph
+    uv run python -m sectra.evaluation.routing_eval --limit 20
 
 Questions and their expected handling:
   sql_qa.jsonl                    numeric questions -> "sql"; a few are relabelled below (see SQL_OVERRIDES)

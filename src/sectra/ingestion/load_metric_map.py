@@ -1,5 +1,5 @@
 """Load sql/metric_map.csv into the metric_map table (full replace, one transaction).
-    python -m sectra.ingestion.load_metric_map
+    uv run python -m sectra.ingestion.load_metric_map
 """
 
 from __future__ import annotations

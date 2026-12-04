@@ -87,7 +87,7 @@ def get_llm(backend: str | None = None) -> OpenAICompatibleLLM:
     return llm
 
 
-if __name__ == "__main__":   # python -m sectra.llm.base groq  -> lists that provider's models
+if __name__ == "__main__":   # uv run python -m sectra.llm.base groq  -> lists that provider's models
     import sys
 
     from dotenv import load_dotenv

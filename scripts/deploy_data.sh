@@ -5,7 +5,7 @@
 #   1. MySQL   dump the local database and restore it into the server's MySQL container, over SSH
 #   2. reader  create the read-only user on the server (users are not part of a dump)
 #   3. Qdrant  index the cached vectors into the server's Qdrant through an SSH tunnel
-# Run from the repository root, with the local containers up and the virtualenv active.
+# Run from the repository root, with the local containers up and `uv sync` done.
 # On the server: the repository cloned, .env in place, `make up` and `make build` done.
 set -euo pipefail
 
@@ -32,7 +32,7 @@ echo "== 3/3 Qdrant: index cached vectors through an SSH tunnel (no embedding ca
 SOCKET="$(mktemp -u)"
 ssh -i "$SSH_KEY" -M -S "$SOCKET" -f -N -L "$TUNNEL_PORT:127.0.0.1:6333" "$HOST"
 trap 'ssh -S "$SOCKET" -O exit "$HOST" 2>/dev/null || true' EXIT
-QDRANT_URL="http://localhost:$TUNNEL_PORT" python -m sectra.ingestion.index_chunks
+QDRANT_URL="http://localhost:$TUNNEL_PORT" uv run python -m sectra.ingestion.index_chunks
 curl -s "http://localhost:$TUNNEL_PORT/collections" | head -c 300; echo
 
 echo "== done. On the server: make up-api"

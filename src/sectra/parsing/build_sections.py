@@ -1,6 +1,6 @@
 """Split every 10-K in the filings table into Items and store the results.
 
-    python -m sectra.parsing.build_sections
+    uv run python -m sectra.parsing.build_sections
 
 Writes, for each filing:
   data/processed/text/<TICKER>/<accession>.txt               full clean text (offsets refer to this)

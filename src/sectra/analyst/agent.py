@@ -1,7 +1,7 @@
 """SQL Analyst: question -> SQL -> validated read-only query -> answer written from the rows.
 
-    python -m sectra.analyst.agent "Which semiconductor company had the highest net income in fiscal 2025?"
-    python -m sectra.analyst.agent "..." --backend gemini --show-sql
+    uv run python -m sectra.analyst.agent "Which semiconductor company had the highest net income in fiscal 2025?"
+    uv run python -m sectra.analyst.agent "..." --backend gemini --show-sql
 
 Flow:
   1. The model sees the schema and the question and returns one SELECT, or CANNOT_ANSWER: <reason>.

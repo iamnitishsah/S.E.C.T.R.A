@@ -1,6 +1,6 @@
 """Embed every chunk, caching vectors so re-runs only embed new or changed chunks.
 
-    python -m sectra.ingestion.embed_chunks
+    uv run python -m sectra.ingestion.embed_chunks
 
 Output in data/processed/embeddings/<model>/:
   vectors.npy     N x dim float32, same order as chunks.jsonl

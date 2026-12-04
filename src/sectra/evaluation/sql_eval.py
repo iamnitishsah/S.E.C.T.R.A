@@ -1,9 +1,9 @@
 """
 Measure the SQL Analyst on eval/datasets/sql_qa.jsonl.
 
-    python -m sectra.evaluation.sql_eval --check-gold        # run only the gold queries and show their results
-    python -m sectra.evaluation.sql_eval                     # run the agent on every question and score it
-    python -m sectra.evaluation.sql_eval --backend gemini --limit 10
+    uv run python -m sectra.evaluation.sql_eval --check-gold        # run only the gold queries and show their results
+    uv run python -m sectra.evaluation.sql_eval                     # run the agent on every question and score it
+    uv run python -m sectra.evaluation.sql_eval --backend gemini --limit 10
 
 Scoring is by RESULT, not by SQL text (execution accuracy):
   expect "rows"     pass if the agent's rows hold the same companies / sectors / years as the gold rows,

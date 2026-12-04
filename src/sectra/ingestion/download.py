@@ -1,9 +1,9 @@
 """Download the starter dataset: filing index, 10-K documents, XBRL company facts.
 
 Run from the project root:
-    python -m sectra.ingestion.download                      # every company in configs/companies.yaml
-    python -m sectra.ingestion.download --tickers AAPL NVDA  # a quick subset
-    python -m sectra.ingestion.download --refresh            # re-pull indexes to catch new filings
+    uv run python -m sectra.ingestion.download                      # every company in configs/companies.yaml
+    uv run python -m sectra.ingestion.download --tickers AAPL NVDA  # a quick subset
+    uv run python -m sectra.ingestion.download --refresh            # re-pull indexes to catch new filings
 """
 
 from __future__ import annotations

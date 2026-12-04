@@ -7,7 +7,7 @@ How a numeric question in English becomes a safe MySQL query, a result table, an
 Retrieval is the wrong tool for figures. Numbers in filing text are spread across tables, mixed across years, and easy for a model to misread or miscompute. The database already holds one validated value per company, fiscal year and metric (see [Financial database](02-financial-database.md)), so numeric questions are answered from it, and all arithmetic is done by MySQL, never by the model.
 
 ```text
-$ python -m sectra.analyst.agent "Which companies grew revenue by more than 20% in fiscal 2025?" --show-sql
+$ uv run python -m sectra.analyst.agent "Which companies grew revenue by more than 20% in fiscal 2025?" --show-sql
 
 ticker  fiscal_year  growth_pct  source_accession
 AMD     2025         34.34       0000002488-26-000018
@@ -140,9 +140,9 @@ Two answers were flagged for a number that is not in the rows. Both were false a
 
 ```bash
 make db-role                                             # create the read-only user (also part of `make db`)
-python -m sectra.analyst.tools                           # print the schema text the model sees
-python -m sectra.analyst.agent "…" --show-sql            # ask a question
-python -m sectra.evaluation.sql_eval --check-gold        # run only the gold queries
+uv run python -m sectra.analyst.tools                           # print the schema text the model sees
+uv run python -m sectra.analyst.agent "…" --show-sql            # ask a question
+uv run python -m sectra.evaluation.sql_eval --check-gold        # run only the gold queries
 make sql-eval                                            # score the agent on all 46 questions
 ```
 

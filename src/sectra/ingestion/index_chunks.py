@@ -1,7 +1,7 @@
 """
 Load chunks + cached vectors into Qdrant.
 
-    python -m sectra.ingestion.index_chunks
+    uv run python -m sectra.ingestion.index_chunks
 
 Idempotent: point IDs come from chunk IDs, and points for chunks that no
 longer exist are deleted, so the collection always mirrors chunks.jsonl.

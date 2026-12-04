@@ -3,7 +3,7 @@
 One entry point for numeric, narrative and hybrid questions: a router decides where a question goes, the corpus is checked before anything is searched, and a single writer answers from a result table, filing passages, or both.
 
 ```text
-$ python -m sectra.agents.graph "Which healthcare company grew revenue fastest in fiscal 2025, and what drove that growth?"
+$ uv run python -m sectra.agents.graph "Which healthcare company grew revenue fastest in fiscal 2025, and what drove that growth?"
 
 Eli Lilly grew revenue fastest, at 44.7 % year-over-year in fiscal 2025 [T].
 Revenue rose mainly because volume increased sharply, especially for Mounjaro and Zepbound; the higher
@@ -27,7 +27,7 @@ Steps:
 
 ## The graph
 
-Built with LangGraph (`agents/graph.py`). The diagram is generated from the code with `python -m sectra.agents.graph --diagram`.
+Built with LangGraph (`agents/graph.py`). The diagram is generated from the code with `uv run python -m sectra.agents.graph --diagram`.
 
 ```mermaid
 graph TD;
@@ -90,7 +90,7 @@ A figure that is not one of the 15 metrics, such as segment revenue or headcount
 
 ## Evaluation
 
-`python -m sectra.evaluation.routing_eval --retrieval --end-to-end`, on 158 questions whose right handling is already known.
+`uv run python -m sectra.evaluation.routing_eval --retrieval --end-to-end`, on 158 questions whose right handling is already known.
 
 ### Routing
 
@@ -147,9 +147,9 @@ Two changes were made in response to the failures, and have **not** been re-meas
 ## Running it
 
 ```bash
-python -m sectra.agents.graph "…" --show-sql --show-passages
-python -m sectra.agents.router "…"                # the routing decision only
-python -m sectra.agents.graph --diagram           # the graph as Mermaid
+uv run python -m sectra.agents.graph "…" --show-sql --show-passages
+uv run python -m sectra.agents.router "…"                # the routing decision only
+uv run python -m sectra.agents.graph --diagram           # the graph as Mermaid
 make routing-eval
 ```
 

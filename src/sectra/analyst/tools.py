@@ -1,8 +1,8 @@
 """
 The two tools the SQL Analyst uses: describe the data, and run a validated read-only query.
 
-    python -m sectra.analyst.tools                       # print the schema text the model will see
-    python -m sectra.analyst.tools "SELECT ticker, value FROM financial_metrics WHERE ..."
+    uv run python -m sectra.analyst.tools                       # print the schema text the model will see
+    uv run python -m sectra.analyst.tools "SELECT ticker, value FROM financial_metrics WHERE ..."
 """
 
 from __future__ import annotations

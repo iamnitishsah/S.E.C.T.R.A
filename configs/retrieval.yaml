@@ -29,5 +29,5 @@ rerank:
 answering:
   retriever: rerank                  # dense | rerank
   min_score:                         # refuse before calling the LLM if the top-1 score is below this
-    rerank: 0.042                    # from: python -m sectra.evaluation.threshold --variant rerank
-    dense: 0.40                      # from: python -m sectra.evaluation.threshold --variant dense
+    rerank: 0.042                    # from: uv run python -m sectra.evaluation.threshold --variant rerank
+    dense: 0.40                      # from: uv run python -m sectra.evaluation.threshold --variant dense

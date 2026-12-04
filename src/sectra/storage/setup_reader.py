@@ -1,7 +1,7 @@
 """
 Create the read-only MySQL user that the SQL Analyst connects as.
 
-    python -m sectra.storage.setup_reader        (or: make db-role)
+    uv run python -m sectra.storage.setup_reader        (or: make db-role)
 
 Connects as root, creates the user named in .env (MYSQL_READER_USER / MYSQL_READER_PASSWORD),
 removes any privileges it had, and grants SELECT on the tables in configs/sql.yaml only.

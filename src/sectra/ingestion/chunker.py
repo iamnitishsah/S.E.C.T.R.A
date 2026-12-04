@@ -1,7 +1,7 @@
 """
 Cut Item sections into retrieval chunks.
 
-    python -m sectra.ingestion.chunker
+    uv run python -m sectra.ingestion.chunker
 
 Rules (why each exists):
   - Split on paragraph lines, never mid-sentence unless a paragraph is too long.

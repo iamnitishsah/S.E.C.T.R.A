@@ -1,8 +1,8 @@
 """The research graph: one entry point for numeric, narrative and hybrid questions.
 
-    python -m sectra.agents.graph "How fast did Nvidia's revenue grow in fiscal 2025, and what drove it?"
-    python -m sectra.agents.graph "..." --show-sql --show-passages
-    python -m sectra.agents.graph --diagram          # print the graph as a Mermaid diagram
+    uv run python -m sectra.agents.graph "How fast did Nvidia's revenue grow in fiscal 2025, and what drove it?"
+    uv run python -m sectra.agents.graph "..." --show-sql --show-passages
+    uv run python -m sectra.agents.graph --diagram          # print the graph as a Mermaid diagram
 
 LangGraph in three ideas, as used here:
   State   one dict shared by all nodes (ResearchState). A node returns only the keys it changes and

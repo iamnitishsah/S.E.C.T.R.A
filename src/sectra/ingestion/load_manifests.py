@@ -1,7 +1,7 @@
 """Load data/raw/manifest/*.csv into the companies and filings tables.
 
 Idempotent: re-running updates rows in place instead of duplicating them.
-    python -m sectra.ingestion.load_manifests
+    uv run python -m sectra.ingestion.load_manifests
 """
 
 from __future__ import annotations

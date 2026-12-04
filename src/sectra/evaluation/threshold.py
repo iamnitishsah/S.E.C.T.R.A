@@ -1,7 +1,7 @@
 """Pick the refusal threshold for the top-1 retrieval score from saved eval results.
 
-    python -m sectra.evaluation.threshold --variant rerank
-    python -m sectra.evaluation.threshold --variant dense --max-loss 0.05
+    uv run python -m sectra.evaluation.threshold --variant rerank
+    uv run python -m sectra.evaluation.threshold --variant dense --max-loss 0.05
 
 For each candidate threshold (just above each unanswerable question's score):
   stopped  unanswerable questions refused before the LLM is called
